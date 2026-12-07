@@ -1,16 +1,10 @@
-const express = require('express');
-const router = express.Router();
-const Review = require('./Review');   // ← बदला हुआ
+const mongoose = require('mongoose');
 
-router.get('/', async (req, res) => {
-  const reviews = await Review.find().sort({ createdAt: -1 });
-  res.json(reviews);
+const ReviewSchema = new mongoose.Schema({
+  name: String,
+  rating: Number,
+  comment: String,
+  createdAt: { type: Date, default: Date.now }
 });
 
-router.post('/', async (req, res) => {
-  const review = new Review(req.body);
-  await review.save();
-  res.json(review);
-});
-
-module.exports = router;
+module.exports = mongoose.model('Review', ReviewSchema);
