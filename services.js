@@ -1,16 +1,11 @@
-const express = require('express');
-const router = express.Router();
-const Service = require('./Service');   // ← बदला हुआ
+const mongoose = require('mongoose');
 
-router.get('/', async (req, res) => {
-  const services = await Service.find();
-  res.json(services);
+const ServiceSchema = new mongoose.Schema({
+  name: String,
+  category: String,
+  description: String,
+  price: String,
+  createdAt: { type: Date, default: Date.now }
 });
 
-router.post('/', async (req, res) => {
-  const service = new Service(req.body);
-  await service.save();
-  res.json(service);
-});
-
-module.exports = router;
+module.exports = mongoose.model('Service', ServiceSchema);
