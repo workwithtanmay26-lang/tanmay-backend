@@ -11,11 +11,12 @@ mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('MongoDB Connected'))
   .catch(err => console.log(err));
 
-app.use('/api/enquiries', require('./routes/enquiries'));
-app.use('/api/bookings', require('./routes/bookings'));
-app.use('/api/services', require('./routes/services'));
-app.use('/api/reviews', require('./routes/reviews'));
-app.use('/api/admin', require('./routes/admin'));
+// Routes (बिना फोल्डर के)
+app.use('/api/enquiries', require('./enquiries'));
+app.use('/api/bookings', require('./bookings'));
+app.use('/api/services', require('./services'));
+app.use('/api/reviews', require('./reviews'));
+app.use('/api/admin', require('./admin'));
 
 app.get('/', (req, res) => res.send('Vimal API Running'));
 
